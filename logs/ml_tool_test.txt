@@ -1,0 +1,2 @@
+{'status': 'ok', 'pm25': 48.9, 'unit': 'ug/m3', 'inputs': {'temp': 30, 'pressure': 1005, 'dew_point': 15, 'rain': 0, 'wind_speed': 1.2, 'hour': 7, 'month': 7, 'wind_direction': 'NE', 'station': 'Dongsi'}}
+{'status': 'error', 'message': "'temp' must be between -30 and 50, got 999.0"}
