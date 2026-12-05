@@ -1,0 +1,49 @@
+# Air Quality Basics
+
+## 1. What Is Air Pollution?
+
+Air pollution refers to the contamination of indoor or outdoor air by 
+harmful substances that can negatively affect human health and the environment. 
+These pollutants may include gases, solid particles, and liquid droplets. 
+Common sources of air pollution include vehicle emissions, industrial activities, 
+power plants, burning fossil fuels, agricultural activities, and waste burning. 
+Natural events such as wildfires and dust storms can also contribute to air pollution. 
+The concentration of these pollutants varies depending on weather conditions, 
+geographical location, human activities, and other environmental factors.
+
+## 2. What Is the Air Quality Index (AQI)?
+
+The Air Quality Index (AQI) is a measurement system used to communicate how 
+clean or polluted the air is and what associated health concerns people may experience. 
+It converts measurements of different air pollutants into an index that is easier for the public 
+to understand. The higher the AQI value, the greater the level of air pollution and the potential health concern. 
+The U.S. AQI uses six categories: Good (0–50), Moderate (51–100), 
+Unhealthy for Sensitive Groups (101–150), Unhealthy (151–200), Very Unhealthy (201–300), 
+and Hazardous (301 and above). These categories help people understand air quality conditions 
+and make informed decisions about outdoor activities. 
+AQI scales and reporting methods may differ between countries.
+
+## 3. What Is PM2.5?
+
+PM2.5 refers to fine particulate matter consisting of tiny airborne 
+solid particles and liquid droplets with diameters of 2.5 micrometers or smaller. 
+These particles can originate from vehicle exhaust, industrial emissions, 
+power plants, construction activities, and the burning of fuels and other materials. 
+Due to their extremely small size, PM2.5 particles can penetrate deep into the lungs 
+and even enter the bloodstream. Exposure to high concentrations of PM2.5 is associated 
+with respiratory and cardiovascular health problems, including asthma, heart disease, 
+and other serious conditions. Children, older adults, and people with existing 
+heart or lung conditions may be particularly vulnerable to its effects.
+
+## 4. What Is PM10?
+
+PM10 refers to inhalable particulate matter consisting of particles 
+with diameters of 10 micrometers or smaller. These particles include dust, 
+pollen, mold, and other airborne materials. Common sources include construction sites, 
+unpaved roads, agricultural activities, industrial processes, and natural dust storms. 
+PM10 particles can enter the respiratory system when inhaled and may cause 
+irritation and other respiratory problems. Although PM10 particles are 
+generally larger than PM2.5, they can still negatively affect human health, 
+particularly when exposure levels are high. Monitoring PM10 
+concentrations is important for understanding air pollution levels 
+and assessing potential health risks.

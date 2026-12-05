@@ -1,0 +1,44 @@
+# Weather and Air Quality
+
+## 1. Introduction
+
+Weather conditions play an important role in determining air quality. 
+They influence how pollutants move, spread, accumulate, and remain in 
+the atmosphere. Understanding the relationship between weather and air 
+pollution helps explain why pollution levels can change throughout the 
+day.
+
+## 2. Wind Speed and Direction
+
+Wind affects the movement and dispersion of air pollutants. 
+Stronger winds can help disperse pollutants and reduce their 
+concentration in a particular location. However, wind can also carry 
+pollution from one area to another. Wind direction determines where 
+transported pollutants may travel.
+
+## 3. Temperature and Temperature Inversions
+
+Temperature influences atmospheric conditions and the movement of air. 
+Under normal conditions, warmer air near the ground can rise and help 
+disperse pollutants. During a temperature inversion, a layer of warmer 
+air sits above cooler air near the ground. This can limit vertical air 
+movement and trap pollutants close to the surface.
+
+## 4. Humidity
+
+Humidity describes the amount of water vapor in the air. High humidity 
+can influence the formation and behavior of certain atmospheric 
+particles. Its effect on air quality depends on the type of pollutants 
+and other environmental conditions.
+
+## 5. Rainfall
+
+Rain can remove some airborne particles from the atmosphere through 
+a process called wet deposition. This may temporarily reduce 
+concentrations of certain pollutants, particularly particulate matter.
+
+## 6. Weather and Pollution Accumulation
+
+When wind is weak and atmospheric conditions limit air movement, 
+pollutants may accumulate near the ground. Weather conditions should 
+therefore be considered when monitoring and predicting air quality.

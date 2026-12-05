@@ -1,0 +1,69 @@
+# AQI Categories and Health Recommendations
+
+## 1. Understanding the AQI
+
+The Air Quality Index (AQI) communicates how polluted the air is 
+and the potential health risks associated with exposure. In the U.S. 
+AQI system, values are divided into six categories.
+
+## 2. Good (0–50)
+
+Air quality is considered satisfactory, and air pollution poses 
+little or no risk.
+
+**Recommendations:**
+- Enjoy normal outdoor activities.
+- Continue regular outdoor exercise.
+
+## 3. Moderate (51–100)
+
+Air quality is generally acceptable. However, unusually sensitive 
+individuals may experience some effects.
+
+**Recommendations:**
+- Most people can continue normal outdoor activities.
+- Sensitive individuals should pay attention to symptoms.
+
+## 4. Unhealthy for Sensitive Groups (101–150)
+
+Members of sensitive groups may experience health effects, while the 
+general public is less likely to be affected.
+
+**Recommendations:**
+- Children, older adults, and people with heart or lung conditions 
+should consider reducing prolonged or strenuous outdoor activities.
+- Monitor local air-quality updates.
+
+## 5. Unhealthy (151–200)
+
+Some members of the general public may experience health effects, 
+while sensitive groups may experience more serious effects.
+
+**Recommendations:**
+- Reduce prolonged or strenuous outdoor activities.
+- Sensitive individuals should avoid strenuous outdoor activities.
+
+## 6. Very Unhealthy (201–300)
+
+The risk of health effects increases for everyone, especially sensitive 
+groups.
+
+**Recommendations:**
+- Avoid prolonged or strenuous outdoor activities.
+- Follow local health advisories.
+
+## 7. Hazardous (301 and Above)
+
+Air quality conditions are considered hazardous, and everyone may
+ experience serious health effects.
+
+**Recommendations:**
+- Avoid outdoor physical activity.
+- Follow official public-health instructions.
+
+## 8. Important Note
+
+These categories and recommendations describe the U.S. AQI system. 
+Other countries may use different AQI scales and health guidance. 
+Always follow local air-quality authorities and public-health 
+recommendations.

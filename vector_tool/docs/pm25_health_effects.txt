@@ -1,0 +1,29 @@
+# PM2.5 and Human Health
+
+## 1. What Is PM2.5?
+
+PM2.5 is fine particulate matter consisting of airborne particles with 
+diameters of 2.5 micrometers or smaller. These particles can come from 
+vehicle emissions, industrial activities, power plants, and the burning 
+of fuels.
+
+## 2. How Does PM2.5 Affect the Human Body?
+
+Because PM2.5 particles are very small, they can travel deep into the 
+respiratory system. Some particles may enter the bloodstream. Exposure 
+to fine particulate matter is associated with respiratory and 
+cardiovascular health problems.
+
+## 3. Who Is More Vulnerable?
+
+Certain groups may be more sensitive to air pollution, including:
+- Children.
+- Older adults.
+- People with asthma.
+- People with existing heart or lung conditions.
+
+## 4. Reducing Exposure
+
+When fine particulate matter levels are high, people can reduce exposure 
+by limiting prolonged outdoor activities, avoiding strenuous exercise 
+outdoors, and following local air-quality advisories.

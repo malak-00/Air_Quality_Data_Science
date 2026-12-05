@@ -4,3 +4,5 @@ __pycache__/
 .env
 venv/
 .venv/
+*.pyc
+vector_tool/chroma_db/
