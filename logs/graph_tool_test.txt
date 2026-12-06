@@ -1,0 +1,217 @@
+=== list_options {} ===
+{
+  "status": "ok",
+  "query_type": "list_options",
+  "results": [
+    {
+      "activities": [
+        "cycling",
+        "indoor_exercise",
+        "jogging",
+        "outdoor_picnic",
+        "outdoor_sports",
+        "walking"
+      ],
+      "categories": [
+        "Good",
+        "Moderate",
+        "Unhealthy for Sensitive Groups",
+        "Unhealthy",
+        "Very Unhealthy",
+        "Hazardous"
+      ],
+      "conditions": [
+        "calm_wind",
+        "extreme_heat",
+        "high_humidity",
+        "high_wind",
+        "rain"
+      ]
+    }
+  ]
+}
+=== category_for_pm25 {'pm25': 48.9} ===
+{
+  "status": "ok",
+  "query_type": "category_for_pm25",
+  "results": [
+    {
+      "pm25": 48.9,
+      "category": "Unhealthy for Sensitive Groups",
+      "severity": 3,
+      "min_pm25": 35.4,
+      "max_pm25": 55.4,
+      "health_impact": "Members of sensitive groups (children, older adults, people with asthma or heart disease) may experience health effects.",
+      "recommendations": [
+        {
+          "audience": "sensitive_groups",
+          "text": "Unusually sensitive people should consider reducing prolonged or heavy outdoor exertion."
+        },
+        {
+          "audience": "general",
+          "text": "Shorten outdoor sessions and take more frequent breaks."
+        },
+        {
+          "audience": "general",
+          "text": "Move vigorous exercise and prolonged activities indoors."
+        }
+      ]
+    }
+  ]
+}
+=== check_activity {'activity': 'jogging', 'pm25': 48.9} ===
+{
+  "status": "ok",
+  "query_type": "check_activity",
+  "results": [
+    {
+      "activity": "jogging",
+      "activity_display_name": "Jogging",
+      "intensity": "high",
+      "environment": "outdoor",
+      "category": "Unhealthy for Sensitive Groups",
+      "severity": 3,
+      "health_impact": "Members of sensitive groups (children, older adults, people with asthma or heart disease) may experience health effects.",
+      "suitability": "NOT_RECOMMENDED_WHEN",
+      "recommendations": [
+        {
+          "audience": "sensitive_groups",
+          "text": "Unusually sensitive people should consider reducing prolonged or heavy outdoor exertion."
+        },
+        {
+          "audience": "general",
+          "text": "Shorten outdoor sessions and take more frequent breaks."
+        },
+        {
+          "audience": "general",
+          "text": "Move vigorous exercise and prolonged activities indoors."
+        }
+      ],
+      "safe_alternatives": [
+        "Indoor Exercise"
+      ],
+      "pm25": 48.9
+    }
+  ]
+}
+=== check_activity {'activity': 'walking', 'pm25': 18.0} ===
+{
+  "status": "ok",
+  "query_type": "check_activity",
+  "results": [
+    {
+      "activity": "walking",
+      "activity_display_name": "Walking",
+      "intensity": "low",
+      "environment": "outdoor",
+      "category": "Moderate",
+      "severity": 2,
+      "health_impact": "Air quality is acceptable, though unusually sensitive people may experience mild symptoms.",
+      "suitability": "SAFE_WHEN",
+      "recommendations": [
+        {
+          "audience": "general",
+          "text": "Proceed with normal outdoor activities."
+        },
+        {
+          "audience": "sensitive_groups",
+          "text": "Unusually sensitive people should consider reducing prolonged or heavy outdoor exertion."
+        }
+      ],
+      "safe_alternatives": [
+        "Outdoor Picnic",
+        "Indoor Exercise"
+      ],
+      "pm25": 18.0
+    }
+  ]
+}
+=== activities_for_category {'pm25': 95.0} ===
+{
+  "status": "ok",
+  "query_type": "activities_for_category",
+  "results": [
+    {
+      "category": "Unhealthy",
+      "safe": [
+        {
+          "activity": "indoor_exercise",
+          "display_name": "Indoor Exercise",
+          "environment": "indoor",
+          "intensity": "moderate"
+        }
+      ],
+      "caution": [],
+      "not_recommended": [
+        {
+          "activity": "cycling",
+          "display_name": "Cycling",
+          "environment": "outdoor",
+          "intensity": "high"
+        },
+        {
+          "activity": "jogging",
+          "display_name": "Jogging",
+          "environment": "outdoor",
+          "intensity": "high"
+        },
+        {
+          "activity": "outdoor_picnic",
+          "display_name": "Outdoor Picnic",
+          "environment": "outdoor",
+          "intensity": "low"
+        },
+        {
+          "activity": "outdoor_sports",
+          "display_name": "Outdoor Sports",
+          "environment": "outdoor",
+          "intensity": "high"
+        },
+        {
+          "activity": "walking",
+          "display_name": "Walking",
+          "environment": "outdoor",
+          "intensity": "low"
+        }
+      ],
+      "pm25": 95.0
+    }
+  ]
+}
+=== condition_advice {'condition': 'calm_wind'} ===
+{
+  "status": "ok",
+  "query_type": "condition_advice",
+  "results": [
+    {
+      "condition": "calm_wind",
+      "display_name": "Calm Wind",
+      "effect": "Low wind speed traps fine particulate matter near the ground, keeping PM2.5 elevated.",
+      "recommendations": [
+        {
+          "audience": "general",
+          "text": "Consider rescheduling outdoor plans for a time with stronger wind or after rain."
+        },
+        {
+          "audience": "general",
+          "text": "Check updated PM2.5 levels before heading out, as weather shifts can quickly change air quality."
+        }
+      ]
+    }
+  ]
+}
+=== check_activity {'activity': 'skydiving', 'pm25': 20.0} ===
+{
+  "status": "error",
+  "message": "Activity 'skydiving' not found. Use query_type='list_options' to see valid activities."
+}
+=== category_for_pm25 {'pm25': -5} ===
+{
+  "status": "error",
+  "message": "'pm25' cannot be negative, got -5.0"
+}
+=== unknown_lookup {} ===
+{
+  "status": "error",
+  "message": "Invalid query_type 'unknown_lookup'. Valid options: category_for_pm25, check_activity, activities_for_category, condition_advice, list_options"
+}
