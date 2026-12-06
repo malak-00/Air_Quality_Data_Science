@@ -1,9 +1,9 @@
 pandas
-scikit-learn
+scikit-learn==1.7.2
 joblib
 python-dotenv
 langgraph
 langchain-core
 chromadb
 neo4j
-# Add your LLM provider package here (e.g. langchain-openai, langchain-anthropic, langchain-google-genai)
+langchain-ollama

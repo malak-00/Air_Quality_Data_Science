@@ -1,0 +1,38 @@
+=== query='What are the health effects of PM2.5?' k=2 ===
+{
+  "status": "ok",
+  "results": [
+    {
+      "text": "plets with diameters of 2.5 micrometers or smaller. \nThese particles can originate from vehicle exhaust, industrial emissions, \npower plants, construction activities, and the burning of fuels and other materials. \nDue to their extremely small size, PM2.5 particles can penetrate deep into the lungs \nand even enter the bloodstream. Exposure to high concentrations of PM2.5 is associated \nwith respiratory and cardiovascular health problems, including asthma, heart disease, \nand other serious conditi",
+      "source": "air_quality_basics.txt"
+    },
+    {
+      "text": "# PM2.5 and Human Health\n\n## 1. What Is PM2.5?\n\nPM2.5 is fine particulate matter consisting of airborne particles with \ndiameters of 2.5 micrometers or smaller. These particles can come from \nvehicle emissions, industrial activities, power plants, and the burning \nof fuels.\n\n## 2. How Does PM2.5 Affect the Human Body?\n\nBecause PM2.5 particles are very small, they can travel deep into the \nrespiratory system. Some particles may enter the bloodstream. Exposure \nto fine particulate matter is associ",
+      "source": "pm25_health_effects.txt"
+    }
+  ]
+}
+=== query='How does wind or rain affect air quality?' k=2 ===
+{
+  "status": "ok",
+  "results": [
+    {
+      "text": "heric \nparticles. Its effect on air quality depends on the type of pollutants \nand other environmental conditions.\n\n## 5. Rainfall\n\nRain can remove some airborne particles from the atmosphere through \na process called wet deposition. This may temporarily reduce \nconcentrations of certain pollutants, particularly particulate matter.\n\n## 6. Weather and Pollution Accumulation\n\nWhen wind is weak and atmospheric conditions limit air movement, \npollutants may accumulate near the ground. Weather condit",
+      "source": "weather_and_air_quality.txt"
+    },
+    {
+      "text": "# Weather and Air Quality\n\n## 1. Introduction\n\nWeather conditions play an important role in determining air quality. \nThey influence how pollutants move, spread, accumulate, and remain in \nthe atmosphere. Understanding the relationship between weather and air \npollution helps explain why pollution levels can change throughout the \nday.\n\n## 2. Wind Speed and Direction\n\nWind affects the movement and dispersion of air pollutants. \nStronger winds can help disperse pollutants and reduce their \nconcen",
+      "source": "weather_and_air_quality.txt"
+    }
+  ]
+}
+=== query='' k=3 ===
+{
+  "status": "error",
+  "message": "Search query cannot be empty."
+}
+=== query='air quality' k=0 ===
+{
+  "status": "error",
+  "message": "k must be a positive integer."
+}
