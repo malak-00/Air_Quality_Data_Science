@@ -16,6 +16,7 @@ Contract with main.py:
 
 import json
 import os
+import re
 from typing import Annotated, TypedDict
 
 from dotenv import load_dotenv
@@ -23,6 +24,7 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, System
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from pydantic import ValidationError
 
 from agent.tools import AGENT_TOOLS, TOOLS
 
@@ -39,7 +41,12 @@ Rules:
 - Only call tools that are actually needed for the user's question, and stop as soon as you can give a complete answer.
 - If the user asks for a pollution prediction but did not provide required weather values (temp, pressure, dew_point, rain, wind_speed), ask them for the missing details instead of guessing.
 - When comparing two time periods or weather scenarios, evaluate each scenario with the tools and recommend the better option clearly.
-- If a tool returns {"status": "error", ...}, handle it gracefully: either fix the parameters and retry, or explain the error to the user."""
+- If a tool returns {"status": "error", ...}, handle it gracefully: either fix the parameters and retry, or explain the error to the user.
+- Never guess weather values. Only call predict_pm25 with numbers the user actually wrote in their message. If a value is missing, ask the user for it.
+- After every predict_pm25 result, call query_graph to get the category: use query_type "category_for_pm25", or "check_activity" with BOTH the activity and the predicted pm25 when the user asks about an activity. Never name a category, or say an activity is safe or unsafe, without a query_graph result.
+- Do not repeat a tool call that already succeeded with the same inputs.
+- If you used default values for hour, month, wind_direction or station, say so in your final answer.
+- If the user asks how to protect themselves or reduce exposure, call search_docs again with a query about protection and prevention. Only give advice that appears in tool results. Do not add tips from your own knowledge, and do not end with offers of more help."""
 
 
 class AgentState(TypedDict):
@@ -53,7 +60,7 @@ def _get_llm() -> ChatOllama:
     load_dotenv()
     model = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
     base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-    return ChatOllama(model=model, base_url=base_url, temperature=0)
+    return ChatOllama(model=model, base_url=base_url, temperature=0, keep_alive="30m")
 
 
 def _parse_json_safe(text: str):
@@ -105,6 +112,38 @@ def _llm_node(state: AgentState) -> dict:
     }
 
 
+GUARDED_ARGS = ["temp", "pressure", "dew_point", "wind_speed"]
+
+
+def _numbers_in_user_text(state: AgentState) -> set:
+    """All numbers the USER typed (system prompt and tool outputs are ignored)."""
+    text = " ".join(m.content for m in state["messages"] if isinstance(m, HumanMessage))
+    return {float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", text)}
+
+
+def _invented_args(name: str, args: dict, state: AgentState) -> list:
+    """Names of predict_pm25 arguments whose values the user never wrote."""
+    if name != "predict_pm25":
+        return []
+    allowed = _numbers_in_user_text(state)
+    names = list(GUARDED_ARGS)
+    try:
+        if float(args.get("rain", 0)) != 0:  # rain = 0 just means "no rain"
+            names.append("rain")
+    except (TypeError, ValueError):
+        pass
+    invented = []
+    for arg in names:
+        if arg not in args:
+            continue
+        try:
+            if float(args[arg]) not in allowed:
+                invented.append(arg)
+        except (TypeError, ValueError):
+            invented.append(arg)
+    return invented
+
+
 def _tool_node(state: AgentState) -> dict:
     """Execute the tool(s) selected by the LLM and return structured JSON results."""
     last_msg = state["messages"][-1]
@@ -121,6 +160,7 @@ def _tool_node(state: AgentState) -> dict:
         call_id = call.get("id", f"call_{iteration}_{name}")
 
         tool_fn = TOOLS.get(name)
+        invented = _invented_args(name, args, state)
         if tool_fn is None:
             output_str = json.dumps(
                 {
@@ -128,10 +168,23 @@ def _tool_node(state: AgentState) -> dict:
                     "message": f"Unknown tool '{name}'. Available tools: {', '.join(TOOLS.keys())}",
                 }
             )
+        elif invented:
+            output_str = json.dumps(
+                {
+                    "status": "error",
+                    "message": f"Values for {', '.join(invented)} were not given by the user. "
+                    "Ask the user for them. Do not guess.",
+                }
+            )
         else:
             try:
                 raw_out = tool_fn.invoke(args)
                 output_str = raw_out if isinstance(raw_out, str) else json.dumps(raw_out, ensure_ascii=False)
+            except ValidationError as exc:
+                fields = ", ".join(str(e["loc"][0]) for e in exc.errors())
+                output_str = json.dumps(
+                    {"status": "error", "message": f"Missing or invalid arguments for '{name}': {fields}"}
+                )
             except Exception as exc:
                 output_str = json.dumps(
                     {"status": "error", "message": f"Invalid input or tool error in '{name}': {exc}"}

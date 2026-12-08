@@ -108,3 +108,49 @@ See [docs/architecture.md](docs/architecture.md) for the full LangGraph workflow
 - Full agent session logs:
   - [logs/agent_test_session.jsonl](logs/agent_test_session.jsonl) (4-scenario verification suite)
   - Interactive runs via `python main.py` automatically append new `logs/session_YYYYMMDD_HHMMSS.jsonl` files.
+
+## Setup notes for a new computer
+
+Git carries the code and the trained model only. On a new computer you must also:
+
+1. Install Python packages: `pip install -r requirements.txt`
+2. Create your own `.env` from `.env.example` and fill in your Neo4j and Ollama values. Never commit `.env`.
+3. Install [Ollama](https://ollama.com/) and run `ollama pull qwen2.5:3b` (about 2 GB).
+4. Build the vector index once: `python -m vector_tool.build_index` (downloads a ~79 MB embedding model on first run).
+5. Fill the Neo4j graph once: `python -m graph_tool.setup_graph`.
+6. Run everything from the **project root folder**, using `python main.py` (or `python -m ...` for the tool modules).
+
+`LLM_API_KEY` in `.env.example` is not used: the Ollama model runs locally and needs no key.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| `git` or `ollama` "is not recognized" right after installing | The terminal was open during the install. Close it completely (and VS Code) and open a new one. |
+| `python: can't open file ... Invalid argument` when pressing VS Code's Run button | The Run button built a path with extra quotes. Run `python main.py` from the terminal instead. |
+| `ServiceUnavailable ... localhost:7687 ... refused` | `.env` still has the default Neo4j address. Create a free Neo4j AuraDB instance at console.neo4j.io and copy its URI, user, password and database name into `.env`. |
+| Neo4j certificate / SSL error | Use `neo4j+ssc://` instead of `neo4j+s://` in `NEO4J_URI` (happens on networks with a TLS proxy or antivirus). |
+| Neo4j cannot connect later | Free AuraDB instances can pause when unused. Resume the instance in the Neo4j console. |
+| `Function must have a docstring` | The docstrings in `agent/tools.py` were deleted. The `@tool` decorator needs them, and the LLM reads them to learn how to use each tool. Do not remove them. |
+| `I could not reach the local LLM (Ollama)` | Ollama is not running or the model is not downloaded. Start Ollama and run `ollama pull qwen2.5:3b`. |
+| `search_docs` says the collection does not exist | The vector index has not been built on this computer. Run `python -m vector_tool.build_index`. |
+| The first answer is slow | Ollama loads the model into memory on the first question. Warm it up with `ollama run qwen2.5:3b "hi"` before the demo. Later answers are faster. |
+
+## Known limitations
+
+- The local 3B model can occasionally pick an odd tool or add general advice that is not in the tool results. The prompt and a code check against invented weather values reduce this.
+- The ML model (R² about 0.59) is trained on Beijing data and is a demonstration, not a real forecast.
+- PM2.5 categories are simplified US EPA-style breakpoints.
+- Each question is handled independently (no memory between questions).
+- Predictions need the weather values from the user; the agent asks for any that are missing.
+
+## Optional graphical interface
+
+A browser chat window with example questions and a weather-values form:
+
+```
+pip install streamlit
+streamlit run app.py
+```
+
+It uses the same `run_agent()` as `main.py`, so the LLM still chooses the tools. Any typed question works; the sidebar only saves typing. Tick "Add these values to the question I type" to append the sidebar weather values to your question. GUI sessions are saved to `logs/gui_session_*.jsonl`.
