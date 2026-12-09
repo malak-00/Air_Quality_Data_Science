@@ -8,13 +8,15 @@ import os
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
+
 # ---------------------------------------------------------------------------
 # 1. Knowledge Graph Data
 # ---------------------------------------------------------------------------
 
-# US EPA PM2.5 breakpoints (ug/m3).
+
+# US EPA PM2.5 breakpoints (ug/m3)
 # Contiguous half-open intervals [min_pm25, max_pm25) ensure every value >= 0
-# maps to exactly one category.
+# maps to exactly one category
 POLLUTION_CATEGORIES = [
     {
         "name": "Good",
